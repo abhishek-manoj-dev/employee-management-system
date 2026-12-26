@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Employee Management</title></head>
+<body>
+<h1>Employee Management</h1>
+<table border="1" cellpadding="6"><thead>
+<tr><th>Name</th><th>Section</th><th>Status</th><th>Joined</th></tr>
+</thead><tbody id="rows"></tbody></table>
+<script>
+fetch('/api/employees').then(r=>r.json()).then(list=>{
+  document.getElementById('rows').innerHTML = list.map(e =>
+    `<tr><td>${e.name}</td><td>${e.section}</td><td>${e.status}</td><td>${e.joined_on||''}</td></tr>`
+  ).join('');
+});
+</script>
+</body></html>
